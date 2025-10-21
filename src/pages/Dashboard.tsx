@@ -57,7 +57,7 @@ const Dashboard = () => {
 
       <h2 className="text-2xl font-bold text-[#1a2433] mb-6">Aperçu des campagnes</h2>
       <div className="grid grid-cols-2 gap-6 mb-10">
-        <div className="bg-white rounded-xl border border-[#e5eaf0] p-6">
+        <div className="bg-white rounded-xl border border-[#e5eaf0] p-5">
           <h3 className="font-semibold text-[#1a2433] mb-4">Participation par campagne</h3>
           <div className="flex gap-6 items-end h-32 mb-2">
             {campaigns.map((c) => (
