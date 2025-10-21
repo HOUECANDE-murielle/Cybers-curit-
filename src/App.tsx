@@ -12,11 +12,11 @@ import { Campaigns } from './pages/Campaigns';
 import { Reports } from './pages/Reports'; // ← CORRECTION : espace supprimé
 import { Employees } from './pages/Employees';
 import { Parameters } from './pages/Parameters';
-import Dashboard from './pages/dashboard';
+import Dashboard from './pages/Dashboard';
 
 function App() {
   return (
-    <ThemeProvider>
+    <ThemeProvider> 
       <AuthProvider>
         <Router>
           <Routes>
@@ -25,7 +25,7 @@ function App() {
             <Route path="/forgot-password" element={<ForgotPassword />} />
 
             <Route 
-              path="/welcome" 
+              path="/welcome " 
               element={
                 <ProtectedRoute>
                   <Welcome />
