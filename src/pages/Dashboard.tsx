@@ -80,7 +80,7 @@ const Dashboard = () => {
         </div>
         <div className="bg-white rounded-xl border border-[#e5eaf0] p-6">
           <h3 className="font-semibold text-[#1a2433] mb-4">Scores moyens par campagne</h3>
-          <div className="flex gap-6 items-end h-32 mb-2">
+          <div className="flex gap-5 items-end h-32 mb-2">
             {campaigns.map((c) => (
               <div key={c.name} className="flex flex-col items-center w-1/3">
                 <div className="w-16 h-28 flex items-end justify-center">
