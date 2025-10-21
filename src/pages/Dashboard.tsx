@@ -62,7 +62,7 @@ const Dashboard = () => {
           <div className="flex gap-6 items-end h-32 mb-2">
             {campaigns.map((c) => (
               <div key={c.name} className="flex flex-col items-center w-1/3">
-                <div className="w-16 h-28 flex items-end justify-center">
+                <div className="w-16 h-27 flex items-end justify-center">
                   <div
                     className="w-16  bg-[#eaf1fa] flex items-end justify-center border-t-2 border-black/30"
                     style={{ height: `${c.participation}%` }}
