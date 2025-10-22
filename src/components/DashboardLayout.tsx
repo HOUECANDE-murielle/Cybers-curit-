@@ -26,8 +26,9 @@ export const DashboardLayout: React.FC = () => {
   ];
 
   return (
-    <div className="flex h-screen" style={{ backgroundColor: 'var(--color-background)' }}>
-      <aside className="w-64 min-h-screen flex flex-col gap-2 bg-[#f7fafd] border-r border-[#e5eaf0] px-6">
+      <div className="flex h-screen bg-[var(--color-background)]">
+        {/* Sidebar responsive */}
+        <aside className="hidden sm:flex w-64 min-h-screen flex-col gap-2 bg-[#f7fafd] border-r border-[#e5eaf0] px-6 py-8">
         <div className="flex justify-center items-center">
           <img
             src="/logo.png"
@@ -61,7 +62,7 @@ export const DashboardLayout: React.FC = () => {
       </aside>
 
       <main className="flex-1 overflow-y-auto">
-        <div className="p-8">
+          <div className="p-2 sm:p-8">
           <Outlet />
         </div>
       </main>

@@ -1,11 +1,17 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { GraduationCap, Shield, BookOpen } from 'lucide-react';
 
 export const Welcome: React.FC = () => {
   const navigate = useNavigate();
 
+  // Debug: Vérifier que le composant est bien monté
+  useEffect(() => {
+    console.log('✅ Welcome component mounted');
+  }, []);
+
   const handleNext = (): void => {
-    // CORRECTION : Rediriger vers /dashboard au lieu de /nextpage
+    console.log('🎯 Next button clicked - navigating to /dashboard');
     navigate('/dashboard');
   };
 
@@ -25,7 +31,7 @@ export const Welcome: React.FC = () => {
           {/* Bouton Suivant en haut à droite */}
           <button
             onClick={handleNext}
-            className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium"
+            className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium transition-colors duration-200"
           >
             Suivant
           </button>
@@ -54,10 +60,9 @@ export const Welcome: React.FC = () => {
           <div className="space-y-3 ml-4">
             {/* Formation */}
             <div className="flex items-start">
-              <input 
-                type="checkbox" 
-                className="mt-1 mr-3 h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500" 
-              />
+              <div className="mt-1 mr-3 flex items-center justify-center w-10 h-10 rounded-lg bg-[#f7fafd]">
+                <GraduationCap className="w-6 h-6 text-[#222A36]" />
+              </div>
               <div>
                 <span className="text-gray-900 font-medium">Formations</span>
                 <p className="text-gray-700 text-sm mt-0 leading-snug">
@@ -68,10 +73,9 @@ export const Welcome: React.FC = () => {
 
             {/* Simulations */}
             <div className="flex items-start">
-              <input 
-                type="checkbox" 
-                className="mt-1 mr-3 h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500" 
-              />
+              <div className="mt-1 mr-3 flex items-center justify-center w-10 h-10 rounded-lg bg-[#f7fafd]">
+                <Shield className="w-6 h-6 text-[#222A36]" />
+              </div>
               <div>
                 <span className="text-gray-900 font-medium">Simulations</span>
                 <p className="text-gray-700 text-sm mt-0 leading-snug">
@@ -82,10 +86,9 @@ export const Welcome: React.FC = () => {
 
             {/* Ressources */}
             <div className="flex items-start">
-              <input 
-                type="checkbox" 
-                className="mt-1 mr-3 h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500" 
-              />
+              <div className="mt-1 mr-3 flex items-center justify-center w-10 h-10 rounded-lg bg-[#f7fafd]">
+                <BookOpen className="w-6 h-6 text-[#222A36]" />
+              </div>
               <div>
                 <span className="text-gray-900 font-medium">Ressources</span>
                 <p className="text-gray-700 text-sm mt-0 leading-snug">

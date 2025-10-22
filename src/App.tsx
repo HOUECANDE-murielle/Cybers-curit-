@@ -3,16 +3,16 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
-import { DashboardLayout } from './components/DashboardLayout';
-import { Login } from './pages/Login';
-import { Register } from './pages/Register';
+import { DashboardLayout } from './entreprise/components/DashboardLayout';
+import { Login } from './entreprise/pages/Login';
+import { Register } from './entreprise/pages/Register';
 import { ForgotPassword } from './pages/ForgotPassword';
-import { Welcome } from './pages/Welcome';
-import { Campaigns } from './pages/Campaigns';
-import { Reports } from './pages/Reports'; // ← CORRECTION : espace supprimé
-import { Employees } from './pages/Employees';
-import { Parameters } from './pages/Parameters';
-import Dashboard from './pages/Dashboard';
+import { Welcome } from './entreprise/pages/Welcome';
+import { Campaigns } from './entreprise/pages/Campaigns';
+import { Reports } from './entreprise/pages/Reports'; // ← CORRECTION : espace supprimé
+import { Employees } from './entreprise/pages/Employees';
+import { Parameters } from './entreprise/pages/Parameters';
+import Dashboard from './entreprise/pages/Dashboard';
 
 function App() {
   return (

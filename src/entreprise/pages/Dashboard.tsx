@@ -1,3 +1,4 @@
+import React from 'react';
 
 const campaigns = [
   { name: 'Campagne A', participation: 100, score: 100 },
@@ -5,7 +6,7 @@ const campaigns = [
   { name: 'Campagne C', participation: 100, score: 100 },
 ];
 
-const Dashboard = () => {
+export const Dashboard: React.FC = () => {
   const activities = [
     {
       employee: 'Alexandre Dubois',
@@ -34,9 +35,9 @@ const Dashboard = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f7fafd]">
-      <h1 className="text-3xl font-bold text-[#1a2433] mb-8">Tableau de bord</h1>
-      <div className="grid grid-cols-4 gap-6 mb-10">
+    <div className="min-h-screen bg-[#f7fafd] p-2 sm:p-6">
+      <h1 className="text-2xl sm:text-3xl font-bold text-[#1a2433] mb-6 sm:mb-8">Tableau de bord</h1>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-10">
         <div className="bg-[#eaf1fa] rounded-xl p-6 flex flex-col justify-center">
           <span className="text-sm text-[#1a2433] mb-2">Employés</span>
           <span className="text-3xl font-bold text-[#1a2433]">125</span>
@@ -55,8 +56,8 @@ const Dashboard = () => {
         </div>
       </div>
 
-      <h2 className="text-2xl font-bold text-[#1a2433] mb-6">Aperçu des campagnes</h2>
-      <div className="grid grid-cols-2 gap-6 mb-10">
+      <h2 className="text-xl sm:text-2xl font-bold text-[#1a2433] mb-4 sm:mb-6">Aperçu des campagnes</h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-10">
         <div className="bg-white rounded-xl border border-[#e5eaf0] p-5">
           <h3 className="font-semibold text-[#1a2433] mb-4">Participation par campagne</h3>
           <div className="flex gap-6 items-end h-32 mb-2">
@@ -101,8 +102,8 @@ const Dashboard = () => {
         </div>
       </div>
 
-      <h2 className="text-2xl font-bold text-[#1a2433] mb-6">Activité récente</h2>
-      <div className="bg-white rounded-xl border border-[#e5eaf0] p-2">
+      <h2 className="text-xl sm:text-2xl font-bold text-[#1a2433] mb-4 sm:mb-6">Activité récente</h2>
+      <div className="bg-white rounded-xl border border-[#e5eaf0] p-1 sm:p-2">
         <table className="w-full text-left">
           <thead>
             <tr className="text-[#1a2433] text-base font-semibold">
@@ -141,5 +142,3 @@ const Dashboard = () => {
     </div>
   );
 };
-
-export default Dashboard;
