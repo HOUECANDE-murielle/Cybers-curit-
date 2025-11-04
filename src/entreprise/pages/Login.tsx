@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { LogIn } from 'lucide-react';
 
 export const Login: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -41,80 +40,83 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="w-full max-w-md p-8 bg-white rounded-2xl shadow-lg">
-        <div className="flex items-center justify-center mb-8">
-          <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-blue-600">
-            <LogIn className="w-6 h-6 text-white" />
-          </div>
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-md space-y-8">
+        {/* Titre principal */}
+        <div className="text-center">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            Bienvenue sur CyberSens Entreprises
+          </h1>
         </div>
-
-        <h2 className="text-3xl font-bold text-center mb-2 text-gray-900">
-          Connexion
-        </h2>
-        <p className="text-center mb-8 text-gray-600">
-          Accédez à votre tableau de bord
-        </p>
 
         {error && (
           <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200">
-            <p className="text-sm text-red-600">{error}</p>
+            <p className="text-sm text-red-600 text-center">{error}</p>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label className="block text-sm font-medium mb-2 text-gray-900">
-              Email
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-gray-900 bg-white"
-              placeholder="votre@email.com"
-            />
+        <form onSubmit={handleSubmit} className="mt-8 space-y-6 bg-white p-8 rounded-2xl shadow-lg">
+          <div className="space-y-4">
+            {/* Champ Email */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Adresse e-mail
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-gray-900 bg-white placeholder-gray-500"
+                placeholder="saisissez votre adresse e-mail"
+              />
+            </div>
+
+            {/* Champ Mot de passe */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Mot de passe
+              </label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-gray-900 bg-white placeholder-gray-500"
+                placeholder="saisissez votre mot de passe"
+              />
+            </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium mb-2 text-gray-900">
-              Mot de passe
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-gray-900 bg-white"
-              placeholder="••••••••"
-            />
-          </div>
-
-          <div className="flex justify-end">
-            <Link
-              to="/forgot-password"
-              className="text-sm hover:underline text-blue-600"
-            >
-              Mot de passe oublié?
-            </Link>
-          </div>
-
+          {/* Bouton de connexion */}
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-lg font-semibold text-white transition-all hover:opacity-90 disabled:opacity-50 bg-blue-600"
+            className="w-full py-3 px-4 rounded-lg font-semibold text-white transition-all hover:opacity-90 disabled:opacity-50 bg-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
           >
             {loading ? 'Connexion...' : 'Se connecter'}
           </button>
 
-          <p className="text-center text-sm text-gray-600">
-            Pas encore de compte?{' '}
+          {/* Lien mot de passe oublié */}
+          <div className="text-center pt-4 border-t border-gray-200">
+            <Link
+              to="/forgot-password"
+              className="text-sm hover:underline text-blue-600 font-medium"
+            >
+              Mot de passe oublié ?
+            </Link>
+          </div>
+        </form>
+
+        {/* Section création de compte */}
+        <div className="text-center">
+          <p className="text-sm text-gray-600">
+            Vous n'avez pas de compte ?{' '}
             <Link to="/register" className="font-medium hover:underline text-blue-600">
-              S'inscrire
+              Créer un compte
             </Link>
           </p>
-        </form>
+        </div>
       </div>
     </div>
   );

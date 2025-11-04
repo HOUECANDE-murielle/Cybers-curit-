@@ -8,26 +8,10 @@ interface CompanyInfo {
   contactEmail: string;
 }
 
-interface BillingOptions {
-  dashboard: boolean;
-  campaigns: boolean;
-  users: boolean;
-  library: boolean;
-  settings: boolean;
-}
-
-interface PaymentInfo {
-  cardNumber: string;
-  expiryDate: string;
-  cvv: string;
-  cardHolder: string;
-}
-
-interface BillingInfo {
-  billingName: string;
-  billingAddress: string;
-  billingEmail: string;
-  taxNumber: string;
+interface NotificationPreferences {
+  newCampaigns: boolean;
+  platformUpdates: boolean;
+  performanceReports: boolean;
 }
 
 export const Parameters: React.FC = () => {
@@ -39,26 +23,12 @@ export const Parameters: React.FC = () => {
     contactEmail: '',
   });
 
-  const [billingOptions, setBillingOptions] = useState<BillingOptions>({
-    dashboard: true,
-    campaigns: true,
-    users: true,
-    library: true,
-    settings: true,
-  });
-
-  const [paymentInfo, setPaymentInfo] = useState<PaymentInfo>({
-    cardNumber: '',
-    expiryDate: '',
-    cvv: '',
-    cardHolder: '',
-  });
-
-  const [billingInfo, setBillingInfo] = useState<BillingInfo>({
-    billingName: '',
-    billingAddress: '',
-    billingEmail: '',
-    taxNumber: '',
+  const [paymentMethod, setPaymentMethod] = useState('');
+  const [billingInfo, setBillingInfo] = useState('');
+  const [notificationPrefs, setNotificationPrefs] = useState<NotificationPreferences>({
+    newCampaigns: false,
+    platformUpdates: false,
+    performanceReports: false,
   });
 
   const handleInputChange = (field: keyof CompanyInfo, value: string) => {
@@ -68,25 +38,21 @@ export const Parameters: React.FC = () => {
     }));
   };
 
-  const handlePaymentInfoChange = (field: keyof PaymentInfo, value: string) => {
-    setPaymentInfo(prev => ({
+  const handleNotificationChange = (pref: keyof NotificationPreferences) => {
+    setNotificationPrefs(prev => ({
       ...prev,
-      [field]: value
+      [pref]: !prev[pref]
     }));
   };
 
-  const handleBillingInfoChange = (field: keyof BillingInfo, value: string) => {
-    setBillingInfo(prev => ({
-      ...prev,
-      [field]: value
-    }));
-  };
-
-  const handleBillingOptionChange = (option: keyof BillingOptions) => {
-    setBillingOptions(prev => ({
-      ...prev,
-      [option]: !prev[option]
-    }));
+  const handleSave = () => {
+    console.log('Paramètres sauvegardés:', {
+      companyInfo,
+      paymentMethod,
+      billingInfo,
+      notificationPrefs
+    });
+    alert('Paramètres sauvegardés avec succès !');
   };
 
   return (
@@ -112,8 +78,7 @@ export const Parameters: React.FC = () => {
                 type="text"
                 value={companyInfo.companyName}
                 onChange={(e) => handleInputChange('companyName', e.target.value)}
-                placeholder="Entrez le nom de l'entreprise"
-                className="w-full max-w-md border border-gray-300 rounded px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full max-w-md border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
 
@@ -129,11 +94,8 @@ export const Parameters: React.FC = () => {
                     handleInputChange('companyLogo', file.name);
                   }
                 }}
-                className="w-full max-w-md border border-gray-300 rounded px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full max-w-md border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
-              {companyInfo.companyLogo && (
-                <p className="text-sm text-gray-600 mt-1">Fichier sélectionné : {companyInfo.companyLogo}</p>
-              )}
             </div>
 
             {/* Adresse */}
@@ -143,8 +105,7 @@ export const Parameters: React.FC = () => {
                 type="text"
                 value={companyInfo.address}
                 onChange={(e) => handleInputChange('address', e.target.value)}
-                placeholder="Entrez l'adresse complète"
-                className="w-full max-w-md border border-gray-300 rounded px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full max-w-md border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
 
@@ -155,8 +116,7 @@ export const Parameters: React.FC = () => {
                 type="tel"
                 value={companyInfo.phoneNumber}
                 onChange={(e) => handleInputChange('phoneNumber', e.target.value)}
-                placeholder="+33 1 23 45 67 89"
-                className="w-full max-w-md border border-gray-300 rounded px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full max-w-md border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
 
@@ -167,13 +127,10 @@ export const Parameters: React.FC = () => {
                 type="email"
                 value={companyInfo.contactEmail}
                 onChange={(e) => handleInputChange('contactEmail', e.target.value)}
-                placeholder="contact@entreprise.com"
-                className="w-full max-w-md border border-gray-300 rounded px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full max-w-md border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
           </div>
-
-          
         </div>
 
         {/* Section Options de facturation */}
@@ -182,125 +139,45 @@ export const Parameters: React.FC = () => {
             Options de facturation
           </h2>
           
-          <div className="space-y-8">
+          <div className="space-y-6">
             {/* Méthode de paiement */}
             <div>
-              <h3 className="text-lg font-medium text-black mb-4">
-                Méthode de paiement
-              </h3>
-              <div className="border-t border-gray-300 pt-4 space-y-4">
-                <div>
-                  <span className="text-black font-medium block mb-2">Numéro de carte</span>
-                  <input
-                    type="text"
-                    value={paymentInfo.cardNumber}
-                    onChange={(e) => handlePaymentInfoChange('cardNumber', e.target.value)}
-                    placeholder="1234 5678 9012 3456"
-                    className="w-full max-w-md border border-gray-300 rounded px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-4 max-w-md">
-                  <div>
-                    <span className="text-black font-medium block mb-2">Date d'expiration</span>
-                    <input
-                      type="text"
-                      value={paymentInfo.expiryDate}
-                      onChange={(e) => handlePaymentInfoChange('expiryDate', e.target.value)}
-                      placeholder="MM/AA"
-                      className="w-full border border-gray-300 rounded px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    />
-                  </div>
-                  <div>
-                    <span className="text-black font-medium block mb-2">CVV</span>
-                    <input
-                      type="text"
-                      value={paymentInfo.cvv}
-                      onChange={(e) => handlePaymentInfoChange('cvv', e.target.value)}
-                      placeholder="123"
-                      className="w-full border border-gray-300 rounded px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <span className="text-black font-medium block mb-2">Titulaire de la carte</span>
-                  <input
-                    type="text"
-                    value={paymentInfo.cardHolder}
-                    onChange={(e) => handlePaymentInfoChange('cardHolder', e.target.value)}
-                    placeholder="Nom complet tel qu'affiché sur la carte"
-                    className="w-full max-w-md border border-gray-300 rounded px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
-                </div>
-              </div>
+              <span className="text-black font-medium block mb-2">Méthode de paiement</span>
+              <input
+                type="text"
+                value={paymentMethod}
+                onChange={(e) => setPaymentMethod(e.target.value)}
+                className="w-full max-w-md border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
             </div>
 
             {/* Informations de facturation */}
             <div>
-              <h3 className="text-lg font-medium text-black mb-4">
-                Informations de facturation
-              </h3>
-              <div className="border-t border-gray-300 pt-4 space-y-4">
-                <div>
-                  <span className="text-black font-medium block mb-2">Nom pour la facturation</span>
-                  <input
-                    type="text"
-                    value={billingInfo.billingName}
-                    onChange={(e) => handleBillingInfoChange('billingName', e.target.value)}
-                    placeholder="Nom complet ou nom de l'entreprise"
-                    className="w-full max-w-md border border-gray-300 rounded px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <span className="text-black font-medium block mb-2">Adresse de facturation</span>
-                  <textarea
-                    value={billingInfo.billingAddress}
-                    onChange={(e) => handleBillingInfoChange('billingAddress', e.target.value)}
-                    placeholder="Adresse complète pour la facturation"
-                    rows={3}
-                    className="w-full max-w-md border border-gray-300 rounded px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <span className="text-black font-medium block mb-2">E-mail de facturation</span>
-                  <input
-                    type="email"
-                    value={billingInfo.billingEmail}
-                    onChange={(e) => handleBillingInfoChange('billingEmail', e.target.value)}
-                    placeholder="facturation@entreprise.com"
-                    className="w-full max-w-md border border-gray-300 rounded px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <span className="text-black font-medium block mb-2">Numéro de TVA</span>
-                  <input
-                    type="text"
-                    value={billingInfo.taxNumber}
-                    onChange={(e) => handleBillingInfoChange('taxNumber', e.target.value)}
-                    placeholder="FR XX XXX XXX XXX"
-                    className="w-full max-w-md border border-gray-300 rounded px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
-                </div>
-              </div>
+              <span className="text-black font-medium block mb-2">Informations de facturation</span>
+              <input
+                type="text"
+                value={billingInfo}
+                onChange={(e) => setBillingInfo(e.target.value)}
+                className="w-full max-w-md border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
             </div>
 
             {/* Préférences de notification */}
             <div>
-              <h3 className="text-lg font-medium text-black mb-4">
+              <h3 className="text-xl font-bold text-black mb-4">
                 Préférences de notification
               </h3>
+              
               <div className="space-y-3">
                 <div className="flex items-center">
                   <input
                     type="checkbox"
-                    id="campaigns-notifications"
+                    id="new-campaigns"
+                    checked={notificationPrefs.newCampaigns}
+                    onChange={() => handleNotificationChange('newCampaigns')}
                     className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
                   />
-                  <label htmlFor="campaigns-notifications" className="ml-2 text-sm font-medium text-black">
+                  <label htmlFor="new-campaigns" className="ml-2 text-sm font-medium text-black">
                     Recevoir des notifications par e-mail pour les nouvelles campagnes
                   </label>
                 </div>
@@ -309,6 +186,8 @@ export const Parameters: React.FC = () => {
                   <input
                     type="checkbox"
                     id="platform-updates"
+                    checked={notificationPrefs.platformUpdates}
+                    onChange={() => handleNotificationChange('platformUpdates')}
                     className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
                   />
                   <label htmlFor="platform-updates" className="ml-2 text-sm font-medium text-black">
@@ -320,6 +199,8 @@ export const Parameters: React.FC = () => {
                   <input
                     type="checkbox"
                     id="performance-reports"
+                    checked={notificationPrefs.performanceReports}
+                    onChange={() => handleNotificationChange('performanceReports')}
                     className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
                   />
                   <label htmlFor="performance-reports" className="ml-2 text-sm font-medium text-black">
@@ -328,25 +209,21 @@ export const Parameters: React.FC = () => {
                 </div>
               </div>
             </div>
-            {/* Bouton d'enrégistrement de modifications */}
-          <div className="flex justify-end mt-8">
-            <button
-              onClick={() => {
-                console.log('Informations sauvegardées:', companyInfo);
-                alert('Paramètres sauvegardés avec succès !');
-              }}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors duration-200"
-            >
-              Enregister les modifications
-            </button>
-          </div>
 
-           
+            {/* Ligne de séparation */}
+            <div className="border-t border-gray-300 my-6"></div>
+
+            {/* Bouton d'enregistrement */}
+            <div className="flex justify-start">
+              <button
+                onClick={handleSave}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200"
+              >
+                Enregistrer les modifications
+              </button>
+            </div>
           </div>
         </div>
-
-        
-
       </div>
     </div>
   );

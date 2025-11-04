@@ -19,7 +19,7 @@ export const Welcome: React.FC = () => {
     <div className="min-h-screen bg-white py-6 px-4">
       <div className="max-w-3xl mx-auto">
         
-        {/* En-tête avec titre + bouton Suivant en haut à droite */}
+        {/* En-tête avec titre seulement */}
         <div className="flex justify-between items-start mb-4">
           {/* Titre principal */}
           <div className="text-left">
@@ -27,14 +27,6 @@ export const Welcome: React.FC = () => {
               CyberSens Entreprises
             </h1>
           </div>
-          
-          {/* Bouton Suivant en haut à droite */}
-          <button
-            onClick={handleNext}
-            className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium transition-colors duration-200"
-          >
-            Suivant
-          </button>
         </div>
 
         {/* Sous-titre "Bienvenue, Sophie!" */}
@@ -123,6 +115,16 @@ export const Welcome: React.FC = () => {
           {/* Espace pour le tutoriel vidéo */}
           <div className="mt-4 bg-gray-100 rounded border border-gray-300 p-6 text-center">
             <p className="text-gray-500 text-sm">🎬 Espace dédié au tutoriel vidéo</p>
+          </div>
+
+          {/* Bouton Suivant déplacé ici, en bas de la section vidéo */}
+          <div className="flex justify-end mt-6">
+            <button
+              onClick={handleNext}
+              className="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium transition-colors duration-200"
+            >
+              Suivant
+            </button>
           </div>
         </div>
 
